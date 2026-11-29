@@ -4,26 +4,45 @@
 
 ## 功能
 
-- 直播：左侧分类（全部 / 央视 / 卫视 / 新闻 / 本地 / 高清 / 体育 / 专业 / 购物）+ 频道列表 + 节目单（EPG）
+- 直播：左侧分类（全部 / 央视 / 卫视 / 新闻 / 本地 / 高清 / 体育 / 专业 / 购物）+ 频道列表 + 当前/即将播出节目
 - 回看：9 天节目单（节目单来自 EPG 接口）
 - 遥控：↑↓ 换台 · 确定 打开频道列表 · 菜单 更多（回看 / 设置 / 退出）· 返回 退出
 - **设置里可切换 内置默认源 / 自定义源**
 - **内网浏览器编辑节目源**：App 启动后在电视上开 8090 端口，手机或电脑浏览器打开 `http://电视IP:8090` 就能看和改直播源，支持 **txt** 与 **m3u** 两种格式，保存后电视端立即使用新源
 - **开机启动开关**：打开后开机自动进入直播界面
+- **节目单源（EPG）可切换**：设置里「节目单源」一行，默认用内网 NAS 的 phpepg（与碎戏电视直播同源，`http://192.168.50.53:5678/index.php`），按确定可切到陕西电信官方外网源 `http://e.v1iptv.com/t.xml`
+- **节目单手动刷新**：设置里「节目单」一行按确定，重新拉取 EPG，成功后提示频道数，失败提示具体原因
+- **检测版本**：设置里「检测版本」一行按确定，联网比对 version.json，提示「发现新版」或「已是最新」
 
 ## 下载
 
 | 文件 | 说明 |
 | --- | --- |
-| `dxzb-1.1.1.apk` | versionCode 3 / versionName 1.1.1（当前版本） |
+| `dxzb-1.1.2.apk` | versionCode 4 / versionName 1.1.2（当前版本） |
+| `dxzb-1.1.1.apk` | versionCode 3 / versionName 1.1.1 |
 | `dxzb-1.1.0.apk` | versionCode 2 / versionName 1.1.0 |
 
-安装：U 盘拷到电视安装，或 `adb install -r dxzb-1.1.1.apk`。
+安装：U 盘拷到电视安装，或 `adb install -r dxzb-1.1.2.apk`。
 
 ## 更新记录
 
+- 1.1.2：设置新增「节目单源」（EPG，默认沿用碎戏直播的内网 phpepg，可切到 e.v1iptv.com）、「节目单」手动刷新、「检测版本」
 - 1.1.1：设置里的开发者信息改为「就是喜欢你」，其余功能与 1.1.0 一致
 - 1.1.0：菜单新增「设置」；直播源支持内网浏览器编辑（txt / m3u）；开机启动开关
+
+## 版本检测
+
+App 依次读取三个地址拿 version.json，任一成功即判断：
+
+- `https://cdn.jsdelivr.net/gh/jiushixihuanni/dxzb-tv@main/version.json`
+- `https://raw.githubusercontent.com/jiushixihuanni/dxzb-tv/main/version.json`
+- `https://jiushixihuanni.github.io/dxzb-tv/version.json`（需在仓库 Settings → Pages 启用后才生效）
+
+version.json 格式：
+
+```
+{"versionCode":4,"versionName":"1.1.2","apk":"dxzb-1.1.2.apk","note":"更新说明"}
+```
 
 ## 自定义源格式
 

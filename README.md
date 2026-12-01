@@ -19,16 +19,18 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `dxzb-1.1.4.apk` | versionCode 6 / versionName 1.1.4（当前版本） |
+| `dxzb-1.1.5.apk` | versionCode 7 / versionName 1.1.5（当前版本，App 内一键更新实测通过） |
+| `dxzb-1.1.4.apk` | versionCode 6 / versionName 1.1.4 |
 | `dxzb-1.1.3.apk` | versionCode 5 / versionName 1.1.3 |
 | `dxzb-1.1.2.apk` | versionCode 4 / versionName 1.1.2 |
 | `dxzb-1.1.1.apk` | versionCode 3 / versionName 1.1.1 |
 | `dxzb-1.1.0.apk` | versionCode 2 / versionName 1.1.0 |
 
-安装：U 盘拷到电视安装，或 `adb install -r dxzb-1.1.4.apk`。装好一次之后，后续版本都能在 App 设置里「检测版本」里直接下载安装。
+安装：U 盘拷到电视安装，或 `adb install -r dxzb-1.1.5.apk`。装好一次之后，后续版本都能在 App 设置里「检测版本」里直接下载安装。
 
 ## 更新记录
 
+- 1.1.5：真机（小米 MiTV-ANSP0 / Android 9）实测一键更新闭环：检测 → 发现新版 → 按确定下载 → 自动调起安装器 → 安装成功 → 再检测显示已是最新；功能与 1.1.4 相同
 - 1.1.4：设置里的「检测版本」升级为 App 内一键更新——发现新版后按确定直接下载 APK（三个源自动重试），下完自动调起系统安装器；首次需允许「安装未知应用」
 - 1.1.3：设置面板整体缩小（宽 0.66→0.54、高 0.87→0.60，行高与字号同步压小，一屏更清爽）；「编辑地址」按确定弹出 8090 地址二维码（内置自绘二维码，无第三方库），手机扫码直接打开源编辑页
 - 1.1.2：设置新增「节目单源」（EPG，默认沿用碎戏直播的内网 phpepg，可切到 e.v1iptv.com）、「节目单」手动刷新、「检测版本」
@@ -75,3 +77,5 @@ txt 没写分组时，App 会按台名猜分类（CCTV→央视、xx卫视→卫
 ## 开发者
 
 就是喜欢你
+
+

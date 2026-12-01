@@ -13,21 +13,23 @@
 - **开机启动开关**：打开后开机自动进入直播界面
 - **节目单源（EPG）可切换**：设置里「节目单源」一行，默认用内网 NAS 的 phpepg（与碎戏电视直播同源，`http://192.168.50.53:5678/index.php`），按确定可切到陕西电信官方外网源 `http://e.v1iptv.com/t.xml`
 - **节目单手动刷新**：设置里「节目单」一行按确定，重新拉取 EPG，成功后提示频道数，失败提示具体原因
-- **检测版本**：设置里「检测版本」一行按确定，联网比对 version.json，提示「发现新版」或「已是最新」
+- **检测版本 + App 内一键更新**：设置里「检测版本」一行按确定，联网比对 version.json；发现新版后**再按一次确定就直接下载 APK**（三个源自动重试），下载完成自动调起系统安装器，不用再开浏览器。首次使用会跳到「允许安装未知应用」授权页，允许后返回再按一次确定即可
 
 ## 下载
 
 | 文件 | 说明 |
 | --- | --- |
-| `dxzb-1.1.3.apk` | versionCode 5 / versionName 1.1.3（当前版本） |
+| `dxzb-1.1.4.apk` | versionCode 6 / versionName 1.1.4（当前版本） |
+| `dxzb-1.1.3.apk` | versionCode 5 / versionName 1.1.3 |
 | `dxzb-1.1.2.apk` | versionCode 4 / versionName 1.1.2 |
 | `dxzb-1.1.1.apk` | versionCode 3 / versionName 1.1.1 |
 | `dxzb-1.1.0.apk` | versionCode 2 / versionName 1.1.0 |
 
-安装：U 盘拷到电视安装，或 `adb install -r dxzb-1.1.3.apk`。
+安装：U 盘拷到电视安装，或 `adb install -r dxzb-1.1.4.apk`。装好一次之后，后续版本都能在 App 设置里「检测版本」里直接下载安装。
 
 ## 更新记录
 
+- 1.1.4：设置里的「检测版本」升级为 App 内一键更新——发现新版后按确定直接下载 APK（三个源自动重试），下完自动调起系统安装器；首次需允许「安装未知应用」
 - 1.1.3：设置面板整体缩小（宽 0.66→0.54、高 0.87→0.60，行高与字号同步压小，一屏更清爽）；「编辑地址」按确定弹出 8090 地址二维码（内置自绘二维码，无第三方库），手机扫码直接打开源编辑页
 - 1.1.2：设置新增「节目单源」（EPG，默认沿用碎戏直播的内网 phpepg，可切到 e.v1iptv.com）、「节目单」手动刷新、「检测版本」
 - 1.1.1：设置里的开发者信息改为「就是喜欢你」，其余功能与 1.1.0 一致
@@ -35,16 +37,18 @@
 
 ## 版本检测
 
-App 依次读取三个地址拿 version.json，任一成功即判断：
+App 依次读取三个地址拿 version.json（前一个失败自动试下一个），任一成功即判断：
 
+- `https://jiushixihuanni.github.io/dxzb-tv/version.json`（需在仓库 Settings → Pages 启用后才生效）
 - `https://cdn.jsdelivr.net/gh/jiushixihuanni/dxzb-tv@main/version.json`
 - `https://raw.githubusercontent.com/jiushixihuanni/dxzb-tv/main/version.json`
-- `https://jiushixihuanni.github.io/dxzb-tv/version.json`（需在仓库 Settings → Pages 启用后才生效）
+
+发现新版后按确定即下载，APK 地址取自 version.json 的 `apk` 字段（相对文件名时自动拼成同目录）；下载同样按 GitHub → jsDelivr → Pages 三路重试。
 
 version.json 格式：
 
 ```
-{"versionCode":4,"versionName":"1.1.2","apk":"dxzb-1.1.2.apk","note":"更新说明"}
+{"versionCode":6,"versionName":"1.1.4","apk":"dxzb-1.1.4.apk","note":"更新说明"}
 ```
 
 ## 自定义源格式

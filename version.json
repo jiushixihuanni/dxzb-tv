@@ -1,1 +1,1 @@
-{"versionCode":7,"versionName":"1.1.5","apk":"dxzb-1.1.5.apk","note":"1.1.5：用于验证 App 内一键更新（设置-检测版本-按确定下载并调起安装器）。功能与 1.1.4 相同。"}
+{"versionCode":8,"versionName":"1.1.6","apk":"dxzb-1.1.6.apk","note":"1.1.6：修复节目单拉取——官方源改用 t.xml.gz（858KB/约7秒，原来是 5.7MB 明文要 26 秒会读超时），读超时 25→45 秒，gz 失败自动退回明文；老设置里存的 t.xml 自动升级为 gz。"}

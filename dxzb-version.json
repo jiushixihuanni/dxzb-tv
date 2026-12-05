@@ -1,6 +1,0 @@
-{
-  "apk": "dxzb-1.1.7.apk",
-  "versionCode": 9,
-  "versionName": "1.1.7",
-  "note": "1.1.7：检测更新升级为「GitHub 镜像源 · 自动测速」——version.json 和 APK 同时走 raw、GitHub Pages、jsDelivr（cdn/gcore/fastly/testingcf）、gh-proxy、ghfast、cdn.gh-proxy、gh.catmak 共 10 条线路，谁先答应用谁，失败自动按快慢顺序往后兜；多条线路命中不同缓存时取版本号最大的那份，不会被 CDN 旧缓存挡回去。"
-}

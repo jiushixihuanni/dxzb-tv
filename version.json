@@ -1,1 +1,6 @@
-{"versionCode":8,"versionName":"1.1.6","apk":"dxzb-1.1.6.apk","note":"1.1.6：修复节目单拉取——官方源改用 t.xml.gz（858KB/约7秒，原来是 5.7MB 明文要 26 秒会读超时），读超时 25→45 秒，gz 失败自动退回明文；老设置里存的 t.xml 自动升级为 gz。"}
+{
+  "apk": "dxzb-1.1.7.apk",
+  "versionCode": 9,
+  "versionName": "1.1.7",
+  "note": "1.1.7：检测更新升级为「GitHub 镜像源 · 自动测速」——version.json 和 APK 同时走 raw、GitHub Pages、jsDelivr（cdn/gcore/fastly/testingcf）、gh-proxy、ghfast、cdn.gh-proxy、gh.catmak 共 10 条线路，谁先答应用谁，失败自动按快慢顺序往后兜；多条线路命中不同缓存时取版本号最大的那份，不会被 CDN 旧缓存挡回去。"
+}

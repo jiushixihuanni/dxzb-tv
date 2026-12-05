@@ -13,13 +13,14 @@
 - **开机启动开关**：打开后开机自动进入直播界面
 - **节目单源（EPG）可切换**：设置里「节目单源」一行，默认用内网 NAS 的 phpepg（与碎戏电视直播同源，`http://192.168.50.53:5678/index.php`），按确定可切到陕西电信官方外网源 `http://e.v1iptv.com/t.xml.gz`（gz 858KB，比明文 t.xml 的 5.7MB 快很多；gz 失败会自动退回明文）
 - **节目单手动刷新**：设置里「节目单」一行按确定，重新拉取 EPG，成功后提示频道数，失败提示具体原因
-- **检测版本 + App 内一键更新**：设置里「检测版本」一行按确定，联网比对 version.json；发现新版后**再按一次确定就直接下载 APK**（三个源自动重试），下载完成自动调起系统安装器，不用再开浏览器。首次使用会跳到「允许安装未知应用」授权页，允许后返回再按一次确定即可
+- **检测版本 + App 内一键更新**：设置里「检测版本」一行按确定，**10 条 GitHub 镜像线路并发测速**（见下），谁先答应用谁；发现新版后**再按一次确定就直接下载 APK**，下载前先测 64KB 头挑最快线路，失败自动换下一条，下完自动调起系统安装器。首次使用会跳到「允许安装未知应用」授权页，允许后返回再按一次确定即可
 
 ## 下载
 
 | 文件 | 说明 |
 | --- | --- |
-| `dxzb-1.1.6.apk` | versionCode 8 / versionName 1.1.6（当前版本，修复官方源 EPG 拉取超时） |
+| `dxzb-1.1.7.apk` | versionCode 9 / versionName 1.1.7（当前版本，检测更新改为 GitHub 十路镜像自动测速） |
+| `dxzb-1.1.6.apk` | versionCode 8 / versionName 1.1.6（修复官方源 EPG 拉取超时） |
 | `dxzb-1.1.5.apk` | versionCode 7 / versionName 1.1.5（App 内一键更新实测通过） |
 | `dxzb-1.1.4.apk` | versionCode 6 / versionName 1.1.4 |
 | `dxzb-1.1.3.apk` | versionCode 5 / versionName 1.1.3 |
@@ -27,32 +28,44 @@
 | `dxzb-1.1.1.apk` | versionCode 3 / versionName 1.1.1 |
 | `dxzb-1.1.0.apk` | versionCode 2 / versionName 1.1.0 |
 
-安装：U 盘拷到电视安装，或 `adb install -r dxzb-1.1.6.apk`。装好一次之后，后续版本都能在 App 设置里「检测版本」里直接下载安装。
+安装：U 盘拷到电视安装，或 `adb install -r dxzb-1.1.7.apk`。装好一次之后，后续版本都能在 App 设置里「检测版本」里直接下载安装。
 
 ## 更新记录
 
+- 1.1.7：检测更新升级为「GitHub 镜像源 · 自动测速」——version.json 和 APK 同时并发探测 10 条线路（raw、GitHub Pages、jsDelivr 的 cdn / gcore / fastly / testingcf、gh-proxy、ghfast、cdn.gh-proxy、gh.catmak），谁先答应用谁，失败自动按快慢顺序往后兜；多条线路命中不同 CDN 缓存时取 versionCode 最大的那份，不会被旧缓存挡回去
 - 1.1.6：修节目单拉取——官方源改拉 `t.xml.gz`（858 KB，约 7 秒；原来明文 5.7 MB 要 26 秒，正好撞 25 秒读超时），读超时放到 45 秒；解压判断认响应头 / 后缀 / 文件头魔数三种；gz 失败自动退回明文；老设置里存的 `t.xml` 启动时自动换 gz；解析不足 5 个频道判失败，不再把空节目单写进缓存
 - 1.1.5：真机（小米 MiTV-ANSP0 / Android 9）实测一键更新闭环：检测 → 发现新版 → 按确定下载 → 自动调起安装器 → 安装成功 → 再检测显示已是最新；功能与 1.1.4 相同
-- 1.1.4：设置里的「检测版本」升级为 App 内一键更新——发现新版后按确定直接下载 APK（三个源自动重试），下完自动调起系统安装器；首次需允许「安装未知应用」
+- 1.1.4：设置里的「检测版本」升级为 App 内一键更新——发现新版后按确定直接下载 APK，下完自动调起系统安装器；首次需允许「安装未知应用」
 - 1.1.3：设置面板整体缩小（宽 0.66→0.54、高 0.87→0.60，行高与字号同步压小，一屏更清爽）；「编辑地址」按确定弹出 8090 地址二维码（内置自绘二维码，无第三方库），手机扫码直接打开源编辑页
 - 1.1.2：设置新增「节目单源」（EPG，默认沿用碎戏直播的内网 phpepg，可切到 e.v1iptv.com）、「节目单」手动刷新、「检测版本」
 - 1.1.1：设置里的开发者信息改为「就是喜欢你」，其余功能与 1.1.0 一致
 - 1.1.0：菜单新增「设置」；直播源支持内网浏览器编辑（txt / m3u）；开机启动开关
 
-## 版本检测
+## 版本检测（GitHub 镜像源 · 自动测速）
 
-App 依次读取三个地址拿 version.json（前一个失败自动试下一个），任一成功即判断：
+「检查更新」和「下载」都会**同时并发敲十来条线路，谁先答应用谁**，失败自动按快慢顺序往后兜，所以哪条被封、哪条抽风都不影响更新。
 
-- `https://jiushixihuanni.github.io/dxzb-tv/version.json`（需在仓库 Settings → Pages 启用后才生效）
-- `https://cdn.jsdelivr.net/gh/jiushixihuanni/dxzb-tv@main/version.json`
+version.json 的 10 条候选（同一份文件的不同入口）：
+
 - `https://raw.githubusercontent.com/jiushixihuanni/dxzb-tv/main/version.json`
+- `https://cdn.jsdelivr.net/gh/jiushixihuanni/dxzb-tv@main/version.json`
+- `https://gcore.jsdelivr.net/gh/jiushixihuanni/dxzb-tv@main/version.json`
+- `https://fastly.jsdelivr.net/gh/jiushixihuanni/dxzb-tv@main/version.json`
+- `https://testingcf.jsdelivr.net/gh/jiushixihuanni/dxzb-tv@main/version.json`
+- `https://jiushixihuanni.github.io/dxzb-tv/version.json`
+- `https://gh-proxy.com/https://raw.githubusercontent.com/jiushixihuanni/dxzb-tv/main/version.json`
+- `https://ghfast.top/https://raw.githubusercontent.com/jiushixihuanni/dxzb-tv/main/version.json`
+- `https://cdn.gh-proxy.com/https://raw.githubusercontent.com/jiushixihuanni/dxzb-tv/main/version.json`
+- `https://gh.catmak.name/https://raw.githubusercontent.com/jiushixihuanni/dxzb-tv/main/version.json`
 
-发现新版后按确定即下载，APK 地址取自 version.json 的 `apk` 字段（相对文件名时自动拼成同目录）；下载同样按 GitHub → jsDelivr → Pages 三路重试。
+APK 候选是上面这 10 条换成 APK 文件名，再加 GitHub Releases 直链（`releases/latest/download/dxzb-1.1.7.apk`）与同样的反代前缀。
+
+细节：jsDelivr 这类 CDN 会缓存旧的 version.json（最长 12 小时），所以 App 不是只认最快的那一条，而是**把命中的几份都解析、取 versionCode 最大的那份**，旧缓存挡不回新版本。
 
 version.json 格式：
 
 ```
-{"versionCode":6,"versionName":"1.1.4","apk":"dxzb-1.1.4.apk","note":"更新说明"}
+{"versionCode":9,"versionName":"1.1.7","apk":"dxzb-1.1.7.apk","note":"更新说明"}
 ```
 
 ## 自定义源格式
@@ -79,5 +92,3 @@ txt 没写分组时，App 会按台名猜分类（CCTV→央视、xx卫视→卫
 ## 开发者
 
 就是喜欢你
-
-

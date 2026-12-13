@@ -4,7 +4,7 @@
 
 ## 功能
 
-- 直播：左侧分类（全部 / 央视 / 卫视 / 新闻 / 本地 / 高清 / 体育 / 专业 / 购物）+ 频道列表 + 当前/即将播出节目
+- 直播：左侧分类（全部 / 央视 / 卫视 / 新闻 / 本地 / 高清 / 4K / 体育 / 专业 / 购物）+ 频道列表 + 当前/即将播出节目
 - 回看：9 天节目单（节目单来自 EPG 接口）
 - 遥控：↑↓ 换台 · 确定 打开频道列表 · 菜单 更多（回看 / 设置 / 退出）· 返回 退出
 - **设置里可切换 内置默认源 / 自定义源**
@@ -19,7 +19,8 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `dxzb-1.1.7.apk` | versionCode 9 / versionName 1.1.7（当前版本，检测更新改为 GitHub 十路镜像自动测速） |
+| `dxzb-1.1.8.apk` | versionCode 10 / versionName 1.1.8（当前版本，内置源新增「4K」分类，14 个 4K 台） |
+| `dxzb-1.1.7.apk` | versionCode 9 / versionName 1.1.7（检测更新改为 GitHub 十路镜像自动测速） |
 | `dxzb-1.1.6.apk` | versionCode 8 / versionName 1.1.6（修复官方源 EPG 拉取超时） |
 | `dxzb-1.1.5.apk` | versionCode 7 / versionName 1.1.5（App 内一键更新实测通过） |
 | `dxzb-1.1.4.apk` | versionCode 6 / versionName 1.1.4 |
@@ -28,10 +29,11 @@
 | `dxzb-1.1.1.apk` | versionCode 3 / versionName 1.1.1 |
 | `dxzb-1.1.0.apk` | versionCode 2 / versionName 1.1.0 |
 
-安装：U 盘拷到电视安装，或 `adb install -r dxzb-1.1.7.apk`。装好一次之后，后续版本都能在 App 设置里「检测版本」里直接下载安装。
+安装：U 盘拷到电视安装，或 `adb install -r dxzb-1.1.8.apk`。装好一次之后，后续版本都能在 App 设置里「检测版本」里直接下载安装。
 
 ## 更新记录
 
+- 1.1.8：内置源新增「4K」分类，收录 14 个 4K 超高清台（CCTV4K-超高清、湖南 / 浙江 / 江苏 / 东方 / 山东 / 天津 / 四川 / 重庆 / 贵州 / 辽宁 / 江西 / 深圳 / 广东卫视 4K），全部实测有画面；分类栏由 9 格变 10 格，行高按格数自动算，不再溢出；「高清」分类仍包含 4K 台
 - 1.1.7：检测更新升级为「GitHub 镜像源 · 自动测速」——version.json 和 APK 同时并发探测 10 条线路（raw、GitHub Pages、jsDelivr 的 cdn / gcore / fastly / testingcf、gh-proxy、ghfast、cdn.gh-proxy、gh.catmak），谁先答应用谁，失败自动按快慢顺序往后兜；多条线路命中不同 CDN 缓存时取 versionCode 最大的那份，不会被旧缓存挡回去
 - 1.1.6：修节目单拉取——官方源改拉 `t.xml.gz`（858 KB，约 7 秒；原来明文 5.7 MB 要 26 秒，正好撞 25 秒读超时），读超时放到 45 秒；解压判断认响应头 / 后缀 / 文件头魔数三种；gz 失败自动退回明文；老设置里存的 `t.xml` 启动时自动换 gz；解析不足 5 个频道判失败，不再把空节目单写进缓存
 - 1.1.5：真机（小米 MiTV-ANSP0 / Android 9）实测一键更新闭环：检测 → 发现新版 → 按确定下载 → 自动调起安装器 → 安装成功 → 再检测显示已是最新；功能与 1.1.4 相同
@@ -58,14 +60,14 @@ version.json 的 10 条候选（同一份文件的不同入口）：
 - `https://cdn.gh-proxy.com/https://raw.githubusercontent.com/jiushixihuanni/dxzb-tv/main/version.json`
 - `https://gh.catmak.name/https://raw.githubusercontent.com/jiushixihuanni/dxzb-tv/main/version.json`
 
-APK 候选是上面这 10 条换成 APK 文件名，再加 GitHub Releases 直链（`releases/latest/download/dxzb-1.1.7.apk`）与同样的反代前缀。
+APK 候选是上面这 10 条换成 APK 文件名，再加 GitHub Releases 直链（`releases/latest/download/dxzb-1.1.8.apk`）与同样的反代前缀。
 
 细节：jsDelivr 这类 CDN 会缓存旧的 version.json（最长 12 小时），所以 App 不是只认最快的那一条，而是**把命中的几份都解析、取 versionCode 最大的那份**，旧缓存挡不回新版本。
 
 version.json 格式：
 
 ```
-{"versionCode":9,"versionName":"1.1.7","apk":"dxzb-1.1.7.apk","note":"更新说明"}
+{"versionCode":10,"versionName":"1.1.8","apk":"dxzb-1.1.8.apk","note":"更新说明"}
 ```
 
 ## 自定义源格式
